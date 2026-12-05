@@ -1,0 +1,11 @@
+[Unit]
+Description=Run Pulse Lab Poller Every 10 Seconds
+
+[Timer]
+OnBootSec=15s
+OnUnitActiveSec=10s
+AccuracySec=1s
+Unit=pulse-monitor.service
+
+[Install]
+WantedBy=timers.target

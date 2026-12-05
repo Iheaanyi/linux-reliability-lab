@@ -1,0 +1,30 @@
+#cloud-config
+package_update: true
+packages:
+  - curl
+  - jq
+  - htop
+  - net-tools
+  - python3
+
+users:
+  - name: sysadmin
+    groups: sudo
+    shell: /bin/bash
+    sudo: ['ALL=(ALL) NOPASSWD:ALL']
+    ssh_authorized_keys:
+     - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILjWvqiBxZL1C1rOySNSlPxiu6TSWR3JAH2pIe9+RW/2 reliability-lab
+
+ssh_pwauth: false
+
+write_files:
+  - path: /etc/ssh/sshd_config.d/99-hardening.conf
+    permissions: '0644'
+    content: |
+      PermitRootLogin no
+      PasswordAuthentication no
+      PubkeyAuthentication yes
+      MaxAuthTries 3
+
+runcmd:
+  - systemctl reload ssh

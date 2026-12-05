@@ -1,0 +1,9 @@
+[Unit]
+Description=Pulse Lab Health & Metrics Poller
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=sysadmin
+ExecStart=/opt/pulse-monitor/monitor.sh 10.97.0.135 8080
